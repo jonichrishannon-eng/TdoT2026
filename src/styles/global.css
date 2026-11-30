@@ -480,3 +480,10 @@ html[data-gate="done"] [data-mode-gate] {
 .mode-gate-choice--kicker:hover {
   border-color: rgba(252, 176, 40, 0.5);
 }
+
+.sakura-petal-particle {
+  position: fixed;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 6px rgba(255, 215, 230, 0.25));
+}
