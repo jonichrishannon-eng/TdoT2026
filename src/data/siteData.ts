@@ -276,16 +276,16 @@ export const CONTACT_INFO = {
   website: 'https://www.icpmuenchen.de/',
   recruiting: [
     {
-      name: 'Sebastian Gäbelein',
+      name: 'Michael Schmid',
       role: 'Recruiting',
-      phone: '+49 89 71007-143',
-      email: 'sebastian.gaebelein@icp.de',
+      phone: '+49 89 71007-69420',
+      email: 'michael.schmid@icp.de',
     },
     {
-      name: 'Franziska Schilling',
+      name: 'Sophia Müller',
       role: 'Recruiting & Öffentlichkeitsarbeit',
-      phone: '+49 89 71007-123',
-      email: 'franziska.schilling@icp.de',
+      phone: '+49 89 71007-42069',
+      email: 'sophia.mueller@icp.de',
     },
   ],
 };
