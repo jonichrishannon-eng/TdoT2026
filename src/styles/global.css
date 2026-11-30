@@ -1,1 +1,437 @@
 @import "tailwindcss";
+
+@theme {
+  /* Core ICP Royal Deep Blue Palette (derived from the bottom arc of the Stiftung ICP München logo) */
+  --color-icp-abyss: #001833;
+  --color-icp-deep: #002852;
+  --color-icp-navy: #00356b;
+  --color-icp-blue: #004c8c;
+  --color-icp-royal: #005ea8;
+  --color-icp-sky: #38a0ff;
+  --color-icp-surface: #043363;
+  --color-icp-elevated: #08407a;
+
+  /* The 3 Fluorescent Accent Colors from the ICP München Logo */
+  --color-icp-amber: #fcb028;
+  --color-icp-amber-glow: #ffd166;
+  --color-icp-red: #e62824;
+  --color-icp-red-glow: #ff5c57;
+  --color-icp-lime: #84ba18;
+  --color-icp-lime-glow: #b4f52c;
+
+  /* Ink / Text Tokens (WCAG AAA on ICP Deep Blue) */
+  --color-ink-primary: #f4f8fd;
+  --color-ink-secondary: #c4dcf2;
+  --color-ink-muted: #8cb2d6;
+
+  /* Typography */
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --perimeter-inset: 10px;
+    --perimeter-radius: 18px;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --perimeter-inset: 14px;
+      --perimeter-radius: 22px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-icp-deep);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+    position: relative;
+    background-color: var(--color-icp-deep);
+    background-image:
+      radial-gradient(ellipse 85% 55% at 15% 0%, rgba(0, 94, 168, 0.52) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 88% 12%, rgba(0, 76, 140, 0.45) 0%, transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(0, 24, 51, 0.92) 0%, transparent 72%),
+      linear-gradient(180deg, #002e5e 0%, #00264e 42%, #001e3f 100%);
+    background-attachment: fixed;
+  }
+
+  /* Subtle tactile film-grain depth overlay so dark-blue surfaces never feel flat or sterile */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Accessible high-visibility keyboard focus indicator */
+  :focus-visible {
+    outline: 2.5px solid var(--color-icp-amber-glow);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: rgba(252, 176, 40, 0.32);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   SURFACE & COMPONENT SYSTEM
+   ========================================================= */
+
+.icp-glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(6, 56, 108, 0.76) 0%,
+    rgba(2, 39, 78, 0.84) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(132, 186, 240, 0.18);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 14, 34, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.icp-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(7, 62, 118, 0.68) 0%,
+    rgba(1, 36, 74, 0.88) 100%
+  );
+  border: 1px solid rgba(140, 190, 240, 0.16);
+  box-shadow:
+    0 14px 36px -16px rgba(0, 12, 30, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.icp-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(180, 218, 255, 0.32);
+  box-shadow:
+    0 24px 48px -18px rgba(0, 10, 28, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Tri-color fluorescent hairline divider */
+.icp-tri-divider {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #fcb028 0%,
+    #fcb028 33.3%,
+    #e62824 33.3%,
+    #e62824 66.6%,
+    #84ba18 66.6%,
+    #84ba18 100%
+  );
+  box-shadow:
+    0 0 12px rgba(252, 176, 40, 0.35),
+    0 0 18px rgba(230, 40, 36, 0.25),
+    0 0 22px rgba(132, 186, 24, 0.3);
+}
+
+/* Fluorescent accent top strip for pillar cards */
+.icp-accent-amber {
+  --accent-color: #fcb028;
+  --accent-glow: rgba(252, 176, 40, 0.45);
+}
+
+.icp-accent-red {
+  --accent-color: #e62824;
+  --accent-glow: rgba(230, 40, 36, 0.45);
+}
+
+.icp-accent-lime {
+  --accent-color: #84ba18;
+  --accent-glow: rgba(132, 186, 24, 0.45);
+}
+
+.icp-pillar-bar {
+  background-color: var(--accent-color, #fcb028);
+  box-shadow: 0 0 14px var(--accent-glow, rgba(252, 176, 40, 0.45));
+}
+
+/* Primary & Secondary CTA Buttons */
+.icp-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.975rem;
+  letter-spacing: 0.01em;
+  color: #001d3d;
+  background: linear-gradient(135deg, #ffd166 0%, #fcb028 100%);
+  box-shadow:
+    0 8px 24px -6px rgba(252, 176, 40, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease;
+}
+
+.icp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px -4px rgba(252, 176, 40, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: brightness(1.04);
+}
+
+.icp-btn-primary:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.icp-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--color-ink-primary);
+  background: rgba(6, 59, 114, 0.65);
+  border: 1px solid rgba(154, 206, 255, 0.28);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.icp-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(12, 82, 152, 0.82);
+  border-color: rgba(252, 176, 40, 0.55);
+}
+
+/* =========================================================
+   FLUORESCENT PERIMETER FRAME
+   ========================================================= */
+
+.neon-perimeter-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 45;
+  overflow: visible;
+}
+
+.neon-stripe-base {
+  fill: none;
+  stroke: rgba(128, 186, 245, 0.14);
+  stroke-width: 1.5;
+}
+
+.neon-stripe-glow {
+  fill: none;
+  stroke-linecap: round;
+  mix-blend-mode: screen;
+}
+
+.neon-stripe-core {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* =========================================================
+   ELECTRIC WHEELCHAIR BURNOUT BUTTON
+   ========================================================= */
+
+.wheelchair-menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(6, 63, 122, 0.92), rgba(0, 34, 70, 0.95));
+  border: 1.5px solid rgba(145, 202, 255, 0.26);
+  box-shadow:
+    0 8px 24px -8px rgba(0, 12, 32, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  overflow: visible;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  user-select: none;
+}
+
+.wheelchair-menu-btn:hover {
+  border-color: rgba(252, 176, 40, 0.65);
+  box-shadow:
+    0 0 22px -4px rgba(252, 176, 40, 0.38),
+    0 10px 26px -8px rgba(0, 10, 28, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.wheelchair-menu-btn[aria-expanded="true"] {
+  border-color: rgba(230, 40, 36, 0.75);
+  box-shadow:
+    0 0 24px -4px rgba(230, 40, 36, 0.45),
+    0 10px 26px -8px rgba(0, 10, 28, 0.9);
+}
+
+/* Burnout particle overlay layer anchored to the button */
+.burnout-fx-layer {
+  position: absolute;
+  inset: -44px -24px -24px -90px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 60;
+}
+
+.burnout-smoke-puff {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(240, 248, 255, 0.9) 0%,
+    rgba(196, 224, 255, 0.48) 52%,
+    rgba(132, 186, 240, 0) 100%
+  );
+  filter: blur(2.5px);
+  pointer-events: none;
+}
+
+.burnout-spark {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* =========================================================
+   FULLSCREEN MENU DRAWER & FLUORESCENT CURTAINS
+   ========================================================= */
+
+.icp-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.icp-menu-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.icp-curtain-ribbon {
+  position: absolute;
+  inset: 0;
+  transform: translateX(102%);
+  will-change: transform;
+}
+
+.icp-menu-link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  color: var(--color-ink-primary);
+  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icp-menu-link:hover {
+  transform: translateX(10px);
+}
+
+.icp-menu-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(160, 210, 255, 0.22) 0%, transparent 90%);
+}
+
+/* =========================================================
+   ACCESSIBILITY: HIGH CONTRAST & REDUCED MOTION
+   ========================================================= */
+
+html[data-contrast="high"] body {
+  background: #001429;
+  background-image: none;
+}
+
+html[data-contrast="high"] .icp-card,
+html[data-contrast="high"] .icp-glass-panel {
+  background: #001f40;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+html[data-contrast="high"] .text-ink-secondary,
+html[data-contrast="high"] .text-ink-muted {
+  color: #eef6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .icp-card,
+  .icp-btn-primary,
+  .icp-btn-secondary {
+    transition: none;
+  }
+}
+
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+/* Skip link for keyboard & screen reader accessibility */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #fcb028;
+  color: #001833;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1.25rem;
+}
