@@ -1,0 +1,98 @@
+---
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<span
+  class:list={['icp-logo-root inline-flex items-center gap-3 select-none group', className]}
+  data-icp-logo
+>
+  <!-- Crisp vector recreation of the Stiftung ICP München 4-color emblem -->
+  <svg
+    class:list={[
+      'shrink-0 transition-transform duration-300 group-hover:scale-[1.03]',
+      compact ? 'h-9 w-auto' : 'h-11 sm:h-12 w-auto',
+    ]}
+    viewBox="0 0 88 76"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <filter id="icp-bar-glow" x="-35%" y="-35%" width="170%" height="170%">
+        <feGaussianBlur stdDeviation="2.2" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Bottom blue cradle arc (luminous logo royal blue adapted for dark blue canvas) -->
+    <path
+      d="M11 53.5C7 59.5 18 68.5 44 68.5C68 68.5 79 60.5 76.5 54"
+      stroke="#3ca4ff"
+      stroke-width="7.5"
+      stroke-linecap="round"
+      class="opacity-95"
+    />
+    <path
+      d="M11 53.5C7 59.5 18 68.5 44 68.5C68 68.5 79 60.5 76.5 54"
+      stroke="#0066cc"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Bar 1: Vibrant Amber-Gold chevron (left) -->
+    <path
+      data-logo-bar="amber"
+      d="M27.5 53L18.5 39L26 26"
+      stroke="#fcb028"
+      stroke-width="8.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#icp-bar-glow)"
+    />
+
+    <!-- Bar 2: Vibrant Signal Red dynamic stroke (middle) -->
+    <path
+      data-logo-bar="red"
+      d="M45 53L41 37.5L48.5 25.5L45 14"
+      stroke="#e62824"
+      stroke-width="8.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#icp-bar-glow)"
+    />
+
+    <!-- Bar 3: Vibrant Lime Green upright bar (right) -->
+    <path
+      data-logo-bar="lime"
+      d="M62.5 53V8"
+      stroke="#84ba18"
+      stroke-width="8.5"
+      stroke-linecap="round"
+      filter="url(#icp-bar-glow)"
+    />
+  </svg>
+
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        'font-display font-extrabold tracking-tight text-white',
+        compact ? 'text-base sm:text-lg' : 'text-lg sm:text-[1.28rem]',
+      ]}
+    >
+      Stiftung ICP <span class="text-icp-sky/95 font-bold">München</span>
+    </span>
+    {!compact && (
+      <span class="mt-1 text-[0.68rem] sm:text-[0.74rem] font-medium tracking-[0.14em] uppercase text-ink-secondary/90">
+        Rehabilitation <span class="text-icp-amber mx-0.5">|</span> Integration
+      </span>
+    )}
+  </span>
+</span>

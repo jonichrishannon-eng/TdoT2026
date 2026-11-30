@@ -1,0 +1,94 @@
+---
+import IcpLogo from './IcpLogo.astro';
+import { CONTACT_INFO, EVENT_META, NAV_ITEMS, withBase } from '../data/siteData';
+---
+
+<footer class="relative z-10 mt-24 sm:mt-32 border-t border-white/12 bg-icp-abyss/80 backdrop-blur-md">
+  <!-- Glowing 3-color fluorescent hairline bar across top of footer -->
+  <div class="icp-tri-divider w-full rounded-none opacity-90" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 sm:px-10 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <!-- Brand & Mission -->
+      <div class="md:col-span-5 space-y-5">
+        <a href={withBase('')} aria-label="Stiftung ICP München – Startseite">
+          <IcpLogo />
+        </a>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-md">
+          Spezialisiert auf Rehabilitation, Förderung, Pflege, Bildung, Ausbildung und Therapie für
+          Menschen mit Körperbehinderungen – großzügig, zugewandt und barrierefrei.
+        </p>
+        <p class="inline-flex items-center gap-2 text-xs font-mono text-icp-lime-glow">
+          <span class="w-2 h-2 rounded-full bg-icp-lime shadow-[0_0_10px_#84ba18]" aria-hidden="true"></span>
+          {EVENT_META.admission}
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3 space-y-3">
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-icp-amber-glow">
+          Seiten
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {NAV_ITEMS.map((item) => (
+            <li>
+              <a
+                href={withBase(item.path)}
+                class="text-ink-secondary hover:text-white transition-colors inline-flex items-center gap-2"
+              >
+                <span class="font-mono text-[0.7rem] text-ink-muted">{item.num}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Authentic ICP Contact & Location -->
+      <div class="md:col-span-4 space-y-3">
+        <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-icp-red-glow">
+          Kontakt & Standort
+        </h2>
+        <address class="not-italic text-sm text-ink-secondary space-y-2 leading-relaxed">
+          <p class="font-semibold text-white">{CONTACT_INFO.organization}</p>
+          <p>{CONTACT_INFO.street}<br />{CONTACT_INFO.zipCity}</p>
+          <p class="pt-1">
+            Tel.:{' '}
+            <a
+              href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`}
+              class="text-white hover:text-icp-amber-glow transition-colors"
+            >
+              {CONTACT_INFO.phone}
+            </a>
+            <br />
+            E-Mail:{' '}
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              class="text-white hover:text-icp-amber-glow transition-colors"
+            >
+              {CONTACT_INFO.email}
+            </a>
+          </p>
+          <p class="text-xs text-ink-muted pt-1">{EVENT_META.transit}</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+      <p>© {new Date().getFullYear()} Stiftung ICP München · Tag der offenen Tür Remaster Foundation</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a
+          href={CONTACT_INFO.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Offizielle Website (icpmuenchen.de) ↗
+        </a>
+        <a href={withBase('kontakt/')} class="hover:text-white transition-colors">
+          Anfahrt & Parkhinweis
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

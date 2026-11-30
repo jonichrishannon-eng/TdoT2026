@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import NeonPerimeterFrame from '../components/NeonPerimeterFrame.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FullscreenMenu from '../components/FullscreenMenu.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { withBase } from '../data/siteData';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'Tag der offenen Tür der Stiftung ICP München – Rehabilitation, Integration, Bildung, Therapie und Karriere mit Herz erleben.',
+  currentPath = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#002852" />
+
+    <title>{title} | Stiftung ICP München</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="icon" href={withBase('favicon.ico')} />
+
+    <!-- Curated Google Fonts: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Schedule/Tags) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="selection:bg-icp-amber/30 selection:text-white">
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+    <!-- Full-Viewport Animated 3-Color Fluorescent Perimeter Stripes -->
+    <NeonPerimeterFrame />
+
+    <!-- Sticky Header with ICP Logo & E-Rollstuhl Burnout Hamburger Menu -->
+    <SiteHeader currentPath={currentPath} />
+
+    <!-- Kinetic Fullscreen Navigation Overlay -->
+    <FullscreenMenu currentPath={currentPath} />
+
+    <!-- Main Page Content (inset safely inside the fluorescent perimeter frame) -->
+    <main
+      id="main-content"
+      class="relative z-10 pt-28 sm:pt-32 px-5 sm:px-8 md:px-12"
+      tabindex="-1"
+    >
+      <slot />
+    </main>
+
+    <!-- Grounded ICP Footer -->
+    <SiteFooter />
+
+    <!-- Modular TypeScript + GSAP Interactive Runtime -->
+    <script>
+      import { initIcpFoundation } from '../scripts/initFoundation';
+      initIcpFoundation();
+    </script>
+  </body>
+</html>

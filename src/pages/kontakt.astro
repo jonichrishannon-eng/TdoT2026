@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_INFO, EVENT_META } from '../data/siteData';
+---
+
+<BaseLayout
+  title="Anfahrt & Kontakt"
+  description="Anfahrt zur Stiftung ICP München (Garmischer Straße 241), ÖPNV mit U6 Westpark und Bus 54/63, Parkhinweis sowie direkte Ansprechpersonen."
+  currentPath="kontakt/"
+>
+  <section class="max-w-7xl mx-auto pt-4 sm:pt-8 pb-16">
+    <div class="max-w-3xl space-y-5">
+      <div class="icp-tri-divider w-20" data-hero-reveal aria-hidden="true"></div>
+      <p
+        class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-icp-amber-glow"
+        data-hero-reveal
+      >
+        Garmischer Straße 241 · 81377 München
+      </p>
+      <h1
+        data-hero-reveal
+        class="font-display font-extrabold text-4xl sm:text-6xl leading-[1.06] text-white"
+      >
+        Anfahrt & Kontakt
+      </h1>
+      <p data-hero-reveal class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+        Unser Campus in München Sendling-Westpark ist hervorragend mit öffentlichen Verkehrsmitteln
+        erreichbar und vollständig barrierefrei zugänglich.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12" data-stagger-group>
+      <!-- Transit & Accessibility Card -->
+      <article data-stagger-item class="lg:col-span-7 icp-card icp-accent-lime rounded-3xl p-7 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <span class="icp-pillar-bar block h-1.5 w-14 rounded-full" aria-hidden="true"></span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white pt-2">
+            Anreise mit ÖPNV & PKW
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/6 border border-white/10 p-5 space-y-1.5">
+            <p class="font-mono text-xs uppercase tracking-wider text-icp-lime-glow">U-Bahn (Barrierefrei)</p>
+            <p class="font-display font-bold text-lg text-white">U6 · Haltestelle Westpark</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Aufzug vorhanden, kurzer stufenloser Weg Richtung Garmischer Straße 241.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/6 border border-white/10 p-5 space-y-1.5">
+            <p class="font-mono text-xs uppercase tracking-wider text-icp-amber-glow">Bus-Linien</p>
+            <p class="font-display font-bold text-lg text-white">Bus 54 & 63</p>
+            <p class="text-xs text-ink-secondary leading-relaxed">
+              Haltestelle Luise-Kiesselbach-Platz – direkt in unmittelbarer Campus-Nähe.
+            </p>
+          </div>
+        </div>
+
+        <!-- Important Parking Notice from icpmuenchen.de -->
+        <div class="rounded-2xl bg-icp-amber/12 border border-icp-amber/35 p-5 space-y-1.5">
+          <p class="font-mono text-xs uppercase tracking-wider text-icp-amber-glow font-semibold">
+            Wichtiger Hinweis für PKW-Anfahrt
+          </p>
+          <p class="text-sm text-ink-primary/95 leading-relaxed">
+            {EVENT_META.parkingNote}
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="https://maps.google.com/?q=Stiftung+ICP+Muenchen+Garmischer+Strasse+241+81377+Muenchen"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icp-btn-primary"
+          >
+            <span>Route in Google Maps öffnen ↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Direct Contacts Card -->
+      <article data-stagger-item class="lg:col-span-5 icp-card icp-accent-red rounded-3xl p-7 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <span class="icp-pillar-bar block h-1.5 w-14 rounded-full" aria-hidden="true"></span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white pt-2">
+            Direkter Kontakt
+          </h2>
+        </div>
+
+        <address class="not-italic space-y-3 text-sm sm:text-base text-ink-secondary">
+          <p class="font-display font-bold text-lg text-white">{CONTACT_INFO.organization}</p>
+          <p>
+            {CONTACT_INFO.street}<br />
+            {CONTACT_INFO.zipCity}
+          </p>
+          <p class="pt-1 space-y-1">
+            <span class="block">
+              Telefon:{' '}
+              <a
+                href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`}
+                class="text-white font-semibold hover:text-icp-amber-glow transition-colors"
+              >
+                {CONTACT_INFO.phone}
+              </a>
+            </span>
+            <span class="block">
+              Fax: <span class="text-ink-secondary">{CONTACT_INFO.fax}</span>
+            </span>
+            <span class="block">
+              E-Mail:{' '}
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                class="text-white font-semibold hover:text-icp-amber-glow transition-colors"
+              >
+                {CONTACT_INFO.email}
+              </a>
+            </span>
+          </p>
+        </address>
+
+        <div class="pt-5 border-t border-white/12 space-y-4">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-icp-red-glow">
+            Recruiting & Karriere mit Herz
+          </p>
+          {CONTACT_INFO.recruiting.map((person) => (
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1">
+              <p class="font-display font-bold text-white">{person.name}</p>
+              <p class="text-xs text-ink-muted">{person.role}</p>
+              <div class="pt-1.5 flex flex-col gap-0.5 text-xs">
+                <a
+                  href={`tel:${person.phone.replace(/\s+/g, '')}`}
+                  class="text-ink-secondary hover:text-white transition-colors"
+                >
+                  {person.phone}
+                </a>
+                <a
+                  href={`mailto:${person.email}`}
+                  class="text-icp-sky hover:text-white transition-colors"
+                >
+                  {person.email}
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

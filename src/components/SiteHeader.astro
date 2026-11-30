@@ -1,0 +1,105 @@
+---
+import IcpLogo from './IcpLogo.astro';
+import WheelchairMenuButton from './WheelchairMenuButton.astro';
+import { NAV_ITEMS, withBase } from '../data/siteData';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+
+const normalize = (p: string) => p.replace(/^\/+|\/+$/g, '').toLowerCase();
+const activeNormalized = normalize(currentPath);
+
+const accentUnderline: Record<string, string> = {
+  amber: 'bg-icp-amber shadow-[0_0_12px_rgba(252,176,40,0.85)]',
+  red: 'bg-icp-red shadow-[0_0_12px_rgba(230,40,36,0.85)]',
+  lime: 'bg-icp-lime shadow-[0_0_12px_rgba(132,186,24,0.85)]',
+};
+---
+
+<header
+  id="icp-site-header"
+  class="fixed top-4 sm:top-5 inset-x-0 z-50 px-4 sm:px-7 md:px-10 pointer-events-none"
+  data-site-header
+>
+  <div
+    class="pointer-events-auto mx-auto max-w-7xl rounded-2xl sm:rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 icp-glass-panel transition-all duration-300"
+    data-header-shell
+  >
+    <!-- Brand Logo (links to Home) -->
+    <a
+      href={withBase('')}
+      class="inline-flex items-center rounded-xl focus-visible:outline-offset-4"
+      aria-label="Stiftung ICP München – Zur Startseite"
+    >
+      <IcpLogo />
+    </a>
+
+    <!-- Desktop Quick Navigation -->
+    <nav
+      aria-label="Hauptnavigation"
+      class="hidden lg:flex items-center gap-1"
+      data-gsap-nav
+    >
+      {NAV_ITEMS.map((item) => {
+        const isActive = activeNormalized === normalize(item.path);
+        return (
+          <a
+            href={withBase(item.path)}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'relative px-4 py-2 rounded-full text-sm font-display font-semibold tracking-wide transition-colors duration-200',
+              isActive
+                ? 'text-white bg-white/10'
+                : 'text-ink-secondary hover:text-white hover:bg-white/6',
+            ]}
+          >
+            {item.shortLabel}
+            {isActive && (
+              <span
+                class:list={[
+                  'absolute left-4 right-4 -bottom-0.5 h-[2.5px] rounded-full',
+                  accentUnderline[item.accent],
+                ]}
+                aria-hidden="true"
+              />
+            )}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Controls: Accessibility Motion Toggle + Signature E-Rollstuhl Burnout Menu -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Reduced-Motion / Accessibility Toggle (thoughtful for Stiftung ICP München) -->
+      <button
+        id="icp-motion-toggle"
+        type="button"
+        class="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-full bg-white/6 hover:bg-white/12 border border-white/15 text-xs font-mono text-ink-secondary hover:text-white transition-colors cursor-pointer"
+        aria-pressed="false"
+        title="Animationen pausieren oder fortsetzen (Barrierefreiheit)"
+        data-motion-toggle
+      >
+        <svg
+          class="w-4 h-4 shrink-0 text-icp-lime"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          data-motion-icon
+        >
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+        </svg>
+        <span class="hidden xl:inline" data-motion-label>Motion: An</span>
+      </button>
+
+      <!-- Signature Electric Wheelchair Burnout Hamburger Menu -->
+      <WheelchairMenuButton />
+    </div>
+  </div>
+</header>

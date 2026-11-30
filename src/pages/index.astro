@@ -1,47 +1,410 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  EVENT_META,
+  ICP_PILLARS,
+  TDOT_PROGRAM,
+  ICP_TESTIMONIALS,
+  withBase,
+} from '../data/siteData';
 
-const basePath = import.meta.env.BASE_URL.endsWith('/')
-	? import.meta.env.BASE_URL
-	: `${import.meta.env.BASE_URL}/`;
+const accentClass: Record<string, string> = {
+  amber: 'icp-accent-amber',
+  red: 'icp-accent-red',
+  lime: 'icp-accent-lime',
+};
+
+const accentText: Record<string, string> = {
+  amber: 'text-icp-amber-glow',
+  red: 'text-icp-red-glow',
+  lime: 'text-icp-lime-glow',
+};
+
+const accentBorder: Record<string, string> = {
+  amber: 'border-icp-amber/35 text-icp-amber-glow',
+  red: 'border-icp-red/40 text-icp-red-glow',
+  lime: 'border-icp-lime/40 text-icp-lime-glow',
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} />
-		<link rel="icon" href={`${basePath}favicon.ico`} />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>TdoT2026-showcase</title>
-	</head>
-	<body>
-		<nav data-gsap-nav>
-			<a href={basePath}>Home</a>
-			<a href={`${basePath}about/`}>About</a>
-		</nav>
-		<main>
-			<h1 data-gsap-title>TdoT2026-showcase</h1>
-		</main>
+<BaseLayout
+  title="Tag der offenen Tür"
+  description="Tag der offenen Tür der Stiftung ICP München in der Garmischer Straße 241: Erleben Sie inklusive Bildung, Therapie, BBW-Ausbildung, Wohnen und Karriere mit Herz."
+  currentPath=""
+>
+  <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto pt-4 sm:pt-8 pb-16 sm:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left: Editorial Headline, Event Facts & Actions -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-3" data-hero-reveal>
+          <div class="icp-tri-divider w-20" aria-hidden="true"></div>
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-icp-amber-glow">
+            {EVENT_META.organization} · {EVENT_META.dateLabel}
+          </p>
+        </div>
 
-		<script>
-			import { gsap } from 'gsap';
+        <h1
+          data-hero-reveal
+          class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[3.75rem] leading-[1.04] text-white"
+        >
+          Tag der offenen Tür.
+          <span class="block mt-2 text-icp-sky font-bold text-3xl sm:text-5xl lg:text-[3rem]">
+            Erleben, was bewegt.
+          </span>
+        </h1>
 
-			gsap.from('[data-gsap-nav] a', {
-				opacity: 0,
-				y: -12,
-				duration: 0.6,
-				stagger: 0.1,
-				ease: 'power2.out',
-			});
+        <p
+          data-hero-reveal
+          class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl"
+        >
+          Entdecken Sie unseren barrierefreien Campus in München-Sendling: von inklusiver Kita und
+          Schule über moderne Therapie bis zum Berufsbildungswerk und selbstbestimmtem Wohnen.
+          Offene Türen, echte Begegnungen und jede Menge Mitmach-Aktionen!
+        </p>
 
-			gsap.from('[data-gsap-title]', {
-				opacity: 0,
-				y: 24,
-				duration: 0.9,
-				delay: 0.2,
-				ease: 'power3.out',
-			});
-		</script>
-	</body>
-</html>
+        <!-- Primary & Interactive Actions -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-2" data-hero-reveal>
+          <a href="#tagesprogramm" class="icp-btn-primary">
+            <span>Programm entdecken</span>
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M13 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="icp-btn-secondary cursor-pointer"
+            data-trigger-burnout
+          >
+            <span>E-Rollstuhl Burnout-Menü</span>
+            <span class="font-mono text-xs text-icp-amber-glow">⚡</span>
+          </button>
+        </div>
+
+        <!-- Grounded Event Quick-Facts Strip -->
+        <dl
+          data-hero-reveal
+          class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/12 text-sm"
+        >
+          <div>
+            <dt class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
+              Standort
+            </dt>
+            <dd class="mt-1 font-semibold text-white">Garmischer Str. 241</dd>
+            <dd class="text-xs text-ink-muted">81377 München</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
+              ÖPNV-Anreise
+            </dt>
+            <dd class="mt-1 font-semibold text-white">U6 Westpark</dd>
+            <dd class="text-xs text-ink-muted">Bus 54 & 63</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
+              Zugang
+            </dt>
+            <dd class="mt-1 font-semibold text-icp-lime-glow">100 % Barrierefrei</dd>
+            <dd class="text-xs text-ink-muted">Eintritt frei · Verpflegung vor Ort</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right: Bespoke Luminous Campus Illustration Stage -->
+      <div class="lg:col-span-6" data-hero-reveal>
+        <div class="relative rounded-3xl p-2 icp-glass-panel">
+          <!-- Crisp tri-color corner glow accents echoing the logo bars -->
+          <div
+            class="absolute -top-1 left-8 right-8 h-[3px] rounded-full icp-tri-divider opacity-95"
+            aria-hidden="true"
+          ></div>
+
+          <figure class="relative overflow-hidden rounded-2xl bg-icp-abyss">
+            <img
+              src={withBase('images/icp-hero-campus.jpg')}
+              alt="Moderner, barrierefreier Campus der Stiftung ICP München beim Tag der offenen Tür mit leuchtenden Lichtbahnen in Gelb, Rot und Grün sowie Besuchern und einem jungen Menschen im E-Rollstuhl"
+              class="w-full h-auto aspect-[16/10] object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+              loading="eager"
+              decoding="async"
+            />
+            <div
+              class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-icp-abyss/95 via-icp-abyss/60 to-transparent px-5 pt-12 pb-4 flex flex-wrap items-end justify-between gap-2"
+            >
+              <div>
+                <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-icp-amber-glow">
+                  Offenes Haus · Sendling-Westpark
+                </p>
+                <p class="font-display font-bold text-base sm:text-lg text-white">
+                  Großzügig, zugewandt und barrierefrei
+                </p>
+              </div>
+              <a
+                href={withBase('about/')}
+                class="text-xs font-mono uppercase tracking-wider text-ink-secondary hover:text-white transition-colors"
+              >
+                Mehr über uns →
+              </a>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIE 5 BEREICHE DER STIFTUNG ICP MÜNCHEN
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto py-14 sm:py-20" data-scroll-reveal>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+      <div class="space-y-3 max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-lime-glow">
+          Einzigartiges Förderkonzept unter einem Dach
+        </p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+          Fünf Bereiche. Ein gemeinsamer Spirit.
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-ink-secondary max-w-md leading-relaxed">
+        Beim Tag der offenen Tür öffnen alle Bereiche der Stiftung ICP München ihre Türen – von der
+        frühkindlichen Förderung bis zum Beruf und selbstbestimmten Wohnen.
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6"
+      data-stagger-group
+    >
+      {ICP_PILLARS.map((pillar, idx) => (
+        <article
+          data-stagger-item
+          class:list={[
+            'icp-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden',
+            accentClass[pillar.accent],
+            idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
+          ]}
+        >
+          <div class="space-y-4">
+            <!-- Signature Fluorescent Logo-Color Bar -->
+            <div class="flex items-center justify-between gap-3">
+              <span class="icp-pillar-bar h-1.5 w-14 rounded-full" aria-hidden="true"></span>
+              <span class="font-mono text-[0.7rem] uppercase tracking-wider text-ink-muted">
+                {pillar.station}
+              </span>
+            </div>
+
+            <div>
+              <p class:list={['font-mono text-xs uppercase tracking-[0.14em]', accentText[pillar.accent]]}>
+                {pillar.tag}
+              </p>
+              <h3 class="mt-1.5 font-display font-bold text-2xl text-white">
+                {pillar.title}
+              </h3>
+            </div>
+
+            <p class="text-sm sm:text-[0.95rem] text-ink-secondary leading-relaxed">
+              {pillar.description}
+            </p>
+          </div>
+
+          <ul class="space-y-2 pt-4 border-t border-white/10 text-xs sm:text-sm text-ink-primary/90">
+            {pillar.highlights.map((item) => (
+              <li class="flex items-center gap-2.5">
+                <span class="icp-pillar-bar w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERAKTIVES TAGESPROGRAMM (FILTERABLE)
+       ========================================================= -->
+  <section id="tagesprogramm" class="max-w-7xl mx-auto py-14 sm:py-20 scroll-mt-28" data-scroll-reveal>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-red-glow">
+          10:00 – 15:00 Uhr · Garmischer Straße 241
+        </p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+          Tagesprogramm & Highlights
+        </h2>
+      </div>
+
+      <!-- Interactive Category Filters -->
+      <div
+        class="flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Programm nach Kategorie filtern"
+      >
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-icp-amber text-icp-abyss transition-colors cursor-pointer"
+          data-program-filter="all"
+          aria-pressed="true"
+        >
+          Alle Programmpunkte
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-medium bg-white/6 hover:bg-white/12 text-ink-secondary border border-white/12 transition-colors cursor-pointer"
+          data-program-filter="vortrag"
+          aria-pressed="false"
+        >
+          Vorträge
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-medium bg-white/6 hover:bg-white/12 text-ink-secondary border border-white/12 transition-colors cursor-pointer"
+          data-program-filter="fuehrung"
+          aria-pressed="false"
+        >
+          Führungen
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-medium bg-white/6 hover:bg-white/12 text-ink-secondary border border-white/12 transition-colors cursor-pointer"
+          data-program-filter="mitmachen"
+          aria-pressed="false"
+        >
+          Mitmachen
+        </button>
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-medium bg-white/6 hover:bg-white/12 text-ink-secondary border border-white/12 transition-colors cursor-pointer"
+          data-program-filter="beratung"
+          aria-pressed="false"
+        >
+          Beratung
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      {TDOT_PROGRAM.map((item) => (
+        <article
+          class:list={[
+            'icp-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center',
+            accentClass[item.accent],
+          ]}
+          data-program-card
+          data-program-category={item.category}
+        >
+          <!-- Time & Category -->
+          <div class="md:col-span-3 flex md:flex-col items-center md:items-start justify-between gap-2">
+            <span class="font-mono font-semibold text-2xl sm:text-3xl text-white tracking-tight">
+              {item.time} <span class="text-xs text-ink-muted font-normal">Uhr</span>
+            </span>
+            <span
+              class:list={[
+                'inline-flex items-center px-3 py-1 rounded-full text-[0.7rem] font-mono uppercase tracking-wider border bg-white/4',
+                accentBorder[item.accent],
+              ]}
+            >
+              {item.categoryLabel}
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <div class="md:col-span-6 space-y-1.5">
+            <h3 class="font-display font-bold text-xl text-white">{item.title}</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">{item.description}</p>
+          </div>
+
+          <!-- Location & Accessibility Note -->
+          <div class="md:col-span-3 md:text-right space-y-1.5 border-t md:border-t-0 md:border-l border-white/10 pt-3 md:pt-0 md:pl-5">
+            <p class="text-sm font-semibold text-white">{item.location}</p>
+            <p class="text-xs text-icp-lime-glow/95">{item.accessibleNote}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 flex justify-end">
+      <a href={withBase('programm/')} class="icp-btn-secondary">
+        <span>Alle Campus-Stationen & Details ansehen</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STIMMEN AUS DER STIFTUNG (AUTHENTISCHE ZITATE)
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto py-14 sm:py-20" data-scroll-reveal>
+    <div class="space-y-3 mb-10">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-amber-glow">
+        Momente der Menschlichkeit
+      </p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+        Stimmen aus unserem Haus
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger-group>
+      {ICP_TESTIMONIALS.map((t) => (
+        <blockquote
+          data-stagger-item
+          class:list={[
+            'icp-card rounded-3xl p-7 flex flex-col justify-between gap-6',
+            accentClass[t.accent],
+          ]}
+        >
+          <div class="space-y-4">
+            <span class="icp-pillar-bar block h-1 w-10 rounded-full" aria-hidden="true"></span>
+            <p class="text-base text-ink-primary/95 leading-relaxed">
+              „{t.quote}“
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-white/10">
+            <p class="font-display font-bold text-white">{t.author}</p>
+            <p class="text-xs text-ink-muted mt-0.5">{t.role}</p>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ANFAHRT & PARKHINWEIS CALLOUT BANNER
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto pt-6 pb-8" data-scroll-reveal>
+    <div class="icp-glass-panel rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+      <div class="icp-tri-divider w-28 mb-6" aria-hidden="true"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+            Bequem & barrierefrei zu uns kommen
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            {EVENT_META.parkingNote}
+          </p>
+          <p class="font-mono text-xs sm:text-sm text-icp-lime-glow pt-1">
+            Empfohlen: {EVENT_META.transit}
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <a href={withBase('kontakt/')} class="icp-btn-primary">
+            <span>Anfahrt & Kontakt</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

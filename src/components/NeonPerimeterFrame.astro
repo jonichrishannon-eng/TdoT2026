@@ -1,0 +1,159 @@
+---
+/**
+ * NeonPerimeterFrame.astro
+ * Full-viewport animated fluorescent 3-stripe conduit hugging the entire page
+ * in the exact 3 vibrant accent colors of the Stiftung ICP München logo:
+ * Amber (#fcb028), Signal Red (#e62824), and Lime Green (#84ba18).
+ * Controlled & velocity-modulated via GSAP in `src/scripts/perimeterStripes.ts`.
+ */
+---
+
+<div
+  class="fixed inset-0 pointer-events-none z-[45] overflow-hidden"
+  aria-hidden="true"
+  data-neon-perimeter-wrapper
+>
+  <svg
+    id="icp-neon-perimeter-svg"
+    class="neon-perimeter-svg"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <!-- Dual-pass fluorescent neon glow filters for each logo color -->
+      <filter id="glow-amber" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="5.5" result="b1" />
+        <feGaussianBlur stdDeviation="11" result="b2" />
+        <feMerge>
+          <feMergeNode in="b2" />
+          <feMergeNode in="b1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="glow-red" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="5.5" result="b1" />
+        <feGaussianBlur stdDeviation="11" result="b2" />
+        <feMerge>
+          <feMergeNode in="b2" />
+          <feMergeNode in="b1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <filter id="glow-lime" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="5.5" result="b1" />
+        <feGaussianBlur stdDeviation="11" result="b2" />
+        <feMerge>
+          <feMergeNode in="b2" />
+          <feMergeNode in="b1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Recessed structural track hugging the viewport -->
+    <rect
+      data-perimeter-track
+      class="neon-stripe-base"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+    />
+
+    <!-- FLUORESCENT STRIPE 1: AMBER GOLD (#fcb028) -->
+    <rect
+      data-perimeter-stripe="amber"
+      data-layer="glow"
+      class="neon-stripe-glow"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#fcb028"
+      stroke-width="4.5"
+      filter="url(#glow-amber)"
+      opacity="0.92"
+    />
+    <rect
+      data-perimeter-stripe="amber"
+      data-layer="core"
+      class="neon-stripe-core"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#ffe399"
+      stroke-width="2"
+      opacity="0.98"
+    />
+
+    <!-- FLUORESCENT STRIPE 2: SIGNAL RED (#e62824) -->
+    <rect
+      data-perimeter-stripe="red"
+      data-layer="glow"
+      class="neon-stripe-glow"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#e62824"
+      stroke-width="4.5"
+      filter="url(#glow-red)"
+      opacity="0.92"
+    />
+    <rect
+      data-perimeter-stripe="red"
+      data-layer="core"
+      class="neon-stripe-core"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#ff9e9b"
+      stroke-width="2"
+      opacity="0.98"
+    />
+
+    <!-- FLUORESCENT STRIPE 3: LIME GREEN (#84ba18) -->
+    <rect
+      data-perimeter-stripe="lime"
+      data-layer="glow"
+      class="neon-stripe-glow"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#84ba18"
+      stroke-width="4.5"
+      filter="url(#glow-lime)"
+      opacity="0.92"
+    />
+    <rect
+      data-perimeter-stripe="lime"
+      data-layer="core"
+      class="neon-stripe-core"
+      x="10"
+      y="10"
+      width="100"
+      height="100"
+      rx="18"
+      ry="18"
+      stroke="#d6ff75"
+      stroke-width="2"
+      opacity="0.98"
+    />
+  </svg>
+</div>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ICP_PILLARS, CONTACT_INFO, withBase } from '../data/siteData';
+
+const values = [
+  {
+    num: '01',
+    title: 'Großzügig & zugewandt',
+    text: 'Der Spirit in allen Einrichtungen der Stiftung ICP München ist geprägt von Offenheit, Vertrauen und respektvollem Miteinander auf Augenhöhe.',
+    accent: 'text-icp-amber-glow',
+  },
+  {
+    num: '02',
+    title: 'Begleitung in jeder Lebensphase',
+    text: 'Von der integrativen Kinderkrippe über die Luise-Kiesselbach-Schulen und das Berufsbildungswerk bis zum selbstbestimmten Wohnen im MFZ.',
+    accent: 'text-icp-red-glow',
+  },
+  {
+    num: '03',
+    title: 'Interdisziplinäre Spitzenkompetenz',
+    text: 'Medizin, Therapie, Pflege, Pädagogik und berufliche Bildung arbeiten Hand in Hand – immer orientiert an den individuellen Zielen jedes Menschen.',
+    accent: 'text-icp-lime-glow',
+  },
+];
+---
+
+<BaseLayout
+  title="Über unsere Stiftung"
+  description="Die Philosophie, das einzigartige Förderkonzept und die Menschen hinter der Stiftung ICP München – Rehabilitation und Integration mit Herz."
+  currentPath="about/"
+>
+  <section class="max-w-7xl mx-auto pt-4 sm:pt-8 pb-16">
+    <div class="max-w-3xl space-y-5">
+      <div class="icp-tri-divider w-20" data-hero-reveal aria-hidden="true"></div>
+      <p
+        class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-icp-lime-glow"
+        data-hero-reveal
+      >
+        Philosophie & Förderkonzept
+      </p>
+      <h1
+        data-hero-reveal
+        class="font-display font-extrabold text-4xl sm:text-6xl leading-[1.06] text-white"
+      >
+        Über unsere Stiftung
+      </h1>
+      <p
+        data-hero-reveal
+        class="text-base sm:text-xl text-ink-secondary leading-relaxed"
+      >
+        Wir sind Spezialisten für Rehabilitation, Förderung, Pflege, Beschulung, Behandlung und
+        Therapie von Menschen mit Körperbehinderungen – verwurzelt in München und jeden Tag voller
+        Leidenschaft für echte Teilhabe.
+      </p>
+    </div>
+
+    <!-- Core Values Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 sm:mt-16" data-stagger-group>
+      {values.map((v) => (
+        <article data-stagger-item class="icp-card rounded-3xl p-7 space-y-4">
+          <span class:list={['font-mono text-sm font-semibold', v.accent]}>{v.num}</span>
+          <h2 class="font-display font-bold text-2xl text-white">{v.title}</h2>
+          <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">{v.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Holistic Lifecycle Section -->
+  <section class="max-w-7xl mx-auto py-12 sm:py-16" data-scroll-reveal>
+    <div class="icp-glass-panel rounded-3xl p-7 sm:p-12 space-y-8">
+      <div class="max-w-2xl space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-amber-glow">
+          Alles unter einem Dach
+        </p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+          Ein Lebensweg voller Möglichkeiten
+        </h2>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+          Viele unserer Kinder, Jugendlichen und Erwachsenen wachsen mit der Stiftung ICP München auf
+          – vom ersten Tag in der integrativen Kita bis zur abgeschlossenen Ausbildung im BBW und
+          der eigenen barrierefreien Wohnung.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {ICP_PILLARS.map((pillar, i) => (
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-2">
+            <span class="font-mono text-xs text-ink-muted">0{i + 1}</span>
+            <h3 class="font-display font-bold text-lg text-white">{pillar.title}</h3>
+            <p class="text-xs text-ink-secondary leading-relaxed">{pillar.tag}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Karriere mit Herz CTA -->
+  <section class="max-w-7xl mx-auto py-10" data-scroll-reveal>
+    <div class="icp-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="space-y-3 max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-red-glow">
+          Karriere mit Herz · Team ICP
+        </p>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Gemeinsam Barrieren abbauen
+        </h2>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+          Möchten Sie Stolpersteine und Hürden im Alltag und in der Gesellschaft gemeinsam mit
+          unseren Teilnehmenden und Kolleg:innen abbauen? Sprechen Sie uns am Tag der offenen Tür
+          direkt in der Karriere-Lounge an!
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href={withBase('kontakt/')} class="icp-btn-primary">
+          <span>Recruiting-Team kennenlernen</span>
+        </a>
+        <a
+          href={CONTACT_INFO.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icp-btn-secondary"
+        >
+          <span>icpmuenchen.de ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

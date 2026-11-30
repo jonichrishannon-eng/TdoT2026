@@ -1,0 +1,203 @@
+---
+import { EVENT_META, NAV_ITEMS, CONTACT_INFO, withBase } from '../data/siteData';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+const normalize = (p: string) => p.replace(/^\/+|\/+$/g, '').toLowerCase();
+const activeNormalized = normalize(currentPath);
+
+const accentColorText: Record<string, string> = {
+  amber: 'text-icp-amber',
+  red: 'text-icp-red-glow',
+  lime: 'text-icp-lime-glow',
+};
+
+const accentDot: Record<string, string> = {
+  amber: 'bg-icp-amber shadow-[0_0_12px_rgba(252,176,40,0.85)]',
+  red: 'bg-icp-red shadow-[0_0_12px_rgba(230,40,36,0.85)]',
+  lime: 'bg-icp-lime shadow-[0_0_12px_rgba(132,186,24,0.85)]',
+};
+---
+
+<div
+  id="icp-fullscreen-menu"
+  class="icp-menu-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Hauptmenü – Stiftung ICP München Tag der offenen Tür"
+  aria-hidden="true"
+  data-fullscreen-menu
+>
+  <!-- 3 Staggered Fluorescent Curtain Ribbons (sweep across on burnout launch!) -->
+  <div
+    class="icp-curtain-ribbon"
+    style="background: linear-gradient(135deg, #fcb028 0%, #ff9900 100%);"
+    data-curtain-ribbon="amber"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="icp-curtain-ribbon"
+    style="background: linear-gradient(135deg, #e62824 0%, #c81b18 100%);"
+    data-curtain-ribbon="red"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="icp-curtain-ribbon"
+    style="background: linear-gradient(135deg, #84ba18 0%, #68990e 100%);"
+    data-curtain-ribbon="lime"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Main Deep ICP Blue Menu Surface -->
+  <div
+    class="icp-curtain-ribbon overflow-y-auto"
+    style="background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0, 96, 174, 0.55) 0%, transparent 65%), linear-gradient(160deg, #002b56 0%, #001c3a 100%);"
+    data-curtain-surface
+  >
+    <div class="min-h-full max-w-7xl mx-auto px-7 sm:px-12 pt-28 sm:pt-32 pb-14 flex flex-col justify-between gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Big Kinetic Navigation Links -->
+        <nav class="lg:col-span-7 flex flex-col gap-2" aria-label="Vollbild-Navigation">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-ink-muted mb-2" data-menu-reveal>
+            Navigation · Tag der offenen Tür
+          </p>
+
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeNormalized === normalize(item.path);
+            return (
+              <a
+                href={withBase(item.path)}
+                class="icp-menu-link group"
+                aria-current={isActive ? 'page' : undefined}
+                data-menu-reveal
+                data-menu-nav-link
+              >
+                <span
+                  class:list={[
+                    'font-mono text-sm sm:text-base font-semibold pt-1.5',
+                    accentColorText[item.accent],
+                  ]}
+                >
+                  {item.num}
+                </span>
+
+                <span class="flex-1">
+                  <span class="flex items-center gap-3">
+                    <span class="font-display font-extrabold text-3xl sm:text-5xl text-white group-hover:text-icp-amber-glow transition-colors">
+                      {item.label}
+                    </span>
+                    {isActive && (
+                      <span
+                        class:list={['w-2.5 h-2.5 rounded-full shrink-0', accentDot[item.accent]]}
+                        aria-label="Aktuelle Seite"
+                      />
+                    )}
+                  </span>
+                  <span class="block mt-1 text-sm sm:text-base text-ink-secondary/85 font-normal">
+                    {item.subtitle}
+                  </span>
+                </span>
+
+                <svg
+                  class="w-6 h-6 text-ink-muted group-hover:text-white group-hover:translate-x-1 transition-all shrink-0 self-center"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- Right Column: Event Quick-Card & Accessibility Options -->
+        <aside class="lg:col-span-5 flex flex-col gap-5" data-menu-reveal>
+          <div class="icp-card rounded-3xl p-6 sm:p-7">
+            <div class="icp-tri-divider w-24 mb-5"></div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-icp-amber-glow">
+              Besucher-Kompass
+            </p>
+            <h2 class="mt-2 font-display font-bold text-2xl text-white">
+              {EVENT_META.organization}
+            </h2>
+            <p class="mt-2 text-sm text-ink-secondary leading-relaxed">
+              Lernen Sie unsere Angebote für Kinder, Jugendliche und Erwachsene mit Körperbehinderungen
+              kennen – mit Vorträgen, Führungen, Mitmach-Stationen und persönlichen Gesprächen.
+            </p>
+
+            <dl class="mt-5 space-y-3 text-sm border-t border-white/10 pt-5">
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-ink-muted font-mono text-xs uppercase tracking-wider pt-0.5">Zeit</dt>
+                <dd class="text-white font-semibold text-right">{EVENT_META.dateLabel}</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-ink-muted font-mono text-xs uppercase tracking-wider pt-0.5">Ort</dt>
+                <dd class="text-white font-semibold text-right">{EVENT_META.addressShort}</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-ink-muted font-mono text-xs uppercase tracking-wider pt-0.5">ÖPNV</dt>
+                <dd class="text-ink-secondary text-right">{EVENT_META.transit}</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-ink-muted font-mono text-xs uppercase tracking-wider pt-0.5">Zugang</dt>
+                <dd class="text-icp-lime-glow font-semibold text-right">{EVENT_META.admission}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Accessibility Quick Controls inside Drawer -->
+          <div class="icp-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-display font-semibold text-sm text-white">Barrierefreiheit-Ansicht</p>
+              <p class="text-xs text-ink-muted">Kontrastmodus für maximale Lesbarkeit</p>
+            </div>
+            <button
+              id="icp-contrast-toggle"
+              type="button"
+              class="px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/8 hover:bg-white/16 border border-white/20 text-white transition-colors cursor-pointer"
+              aria-pressed="false"
+              data-contrast-toggle
+            >
+              Kontrast: Normal
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Utility Strip -->
+      <div
+        class="pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted"
+        data-menu-reveal
+      >
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`} class="hover:text-white transition-colors">
+            Tel: {CONTACT_INFO.phone}
+          </a>
+          <a href={`mailto:${CONTACT_INFO.email}`} class="hover:text-white transition-colors">
+            {CONTACT_INFO.email}
+          </a>
+          <a
+            href={CONTACT_INFO.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-icp-sky hover:text-white transition-colors"
+          >
+            icpmuenchen.de ↗
+          </a>
+        </div>
+        <p class="font-mono text-[0.7rem] tracking-wider uppercase text-ink-muted/85">
+          ESC zum Schließen · E-Rollstuhl bereit
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
