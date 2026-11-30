@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ModeGateOverlay from '../components/ModeGateOverlay.astro';
 import NeonPerimeterFrame from '../components/NeonPerimeterFrame.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import FullscreenMenu from '../components/FullscreenMenu.astro';
@@ -33,11 +34,36 @@ const {
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="icon" href={withBase('favicon.ico')} />
 
-    <!-- Curated Google Fonts: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Schedule/Tags) -->
+    <!-- Synchronous pre-paint guard: keeps animations safely OFF before first-time choice & prevents gate flash on returning visits -->
+    <script is:inline>
+      (function () {
+        try {
+          var chosen = localStorage.getItem('icp-tdot-mode-chosen');
+          var motion = localStorage.getItem('icp-tdot-motion');
+          var contrast = localStorage.getItem('icp-tdot-contrast');
+          var root = document.documentElement;
+          if (!chosen) {
+            root.dataset.gate = 'pending';
+            root.dataset.motion = 'reduced';
+          } else {
+            root.dataset.gate = 'done';
+            root.dataset.motion = motion === 'full' ? 'full' : 'reduced';
+          }
+          if (contrast === 'high') {
+            root.dataset.contrast = 'high';
+          }
+        } catch (e) {
+          document.documentElement.dataset.gate = 'pending';
+          document.documentElement.dataset.motion = 'reduced';
+        }
+      })();
+    </script>
+
+    <!-- Curated Google Fonts: Outfit (Display), Plus Jakarta Sans (Light 300 for subtle gate + Body), JetBrains Mono (Schedule/Tags) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -45,6 +71,9 @@ const {
   <body class="selection:bg-icp-amber/30 selection:text-white">
     <!-- Accessible Skip Link -->
     <a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+    <!-- Calm Loading / Accessibility Mode Gate (Epilepsie & Barrierefrei Modus vs. AuDHS KICKER 3000) -->
+    <ModeGateOverlay />
 
     <!-- Full-Viewport Animated 3-Color Fluorescent Perimeter Stripes -->
     <NeonPerimeterFrame />

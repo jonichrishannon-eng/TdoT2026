@@ -435,3 +435,48 @@ html[data-motion="reduced"] {
 .skip-link:focus {
   top: 1.25rem;
 }
+
+/* =========================================================
+   CALM LOADING & ACCESSIBILITY MODE GATE OVERLAY
+   ========================================================= */
+
+.mode-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 15%, rgba(0, 76, 140, 0.42) 0%, transparent 70%),
+    linear-gradient(180deg, #002145 0%, #001833 100%);
+}
+
+/* Hide immediately with zero flash once user has already stored their choice */
+html[data-gate="done"] [data-mode-gate] {
+  display: none;
+}
+
+.mode-gate-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1.45rem 1.5rem;
+  border-radius: 1.25rem;
+  background: rgba(4, 48, 92, 0.52);
+  border: 1px solid rgba(154, 204, 248, 0.18);
+  box-shadow: 0 12px 32px -18px rgba(0, 10, 26, 0.7);
+  cursor: pointer;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.mode-gate-choice:hover {
+  background: rgba(8, 64, 120, 0.72);
+  border-color: rgba(154, 204, 248, 0.42);
+}
+
+.mode-gate-choice--kicker:hover {
+  border-color: rgba(252, 176, 40, 0.5);
+}
