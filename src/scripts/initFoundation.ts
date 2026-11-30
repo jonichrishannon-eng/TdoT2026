@@ -1,4 +1,5 @@
 import { initAccessibilityControls } from './motionPrefs';
+import { initModeGate } from './modeGate';
 import { initPerimeterStripes } from './perimeterStripes';
 import { initWheelchairBurnoutMenu } from './wheelchairBurnout';
 import { initPageAnimations } from './pageAnimations';
@@ -14,6 +15,7 @@ export function initIcpFoundation(): void {
   initialized = true;
 
   initAccessibilityControls();
+  initModeGate();
   initPerimeterStripes();
   initWheelchairBurnoutMenu();
   initPageAnimations();

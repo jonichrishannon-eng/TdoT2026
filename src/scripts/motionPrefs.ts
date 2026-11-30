@@ -1,5 +1,6 @@
 const MOTION_STORAGE_KEY = 'icp-tdot-motion';
 const CONTRAST_STORAGE_KEY = 'icp-tdot-contrast';
+const MODE_CHOICE_STORAGE_KEY = 'icp-tdot-mode-chosen';
 
 export function isReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
@@ -9,43 +10,52 @@ export function isReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function initAccessibilityControls(): void {
+function updateMotionUI(reduced: boolean): void {
   const html = document.documentElement;
   const motionBtn = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
   const motionLabel = document.querySelector<HTMLElement>('[data-motion-label]');
   const motionIcon = document.querySelector<SVGElement>('[data-motion-icon]');
+
+  html.dataset.motion = reduced ? 'reduced' : 'full';
+
+  if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', String(reduced));
+    motionBtn.title = 'Ansichtsmodus wählen (Epilepsie & Barrierefrei / AuDHS KICKER 3000)';
+  }
+  if (motionLabel) {
+    motionLabel.textContent = reduced ? 'Motion: Aus' : 'Motion: An';
+  }
+  if (motionIcon) {
+    motionIcon.classList.toggle('text-icp-lime', !reduced);
+    motionIcon.classList.toggle('text-ink-muted', reduced);
+  }
+}
+
+export function setMotionPreference(reduced: boolean, persist = true): void {
+  if (persist) {
+    localStorage.setItem(MOTION_STORAGE_KEY, reduced ? 'reduced' : 'full');
+  }
+  updateMotionUI(reduced);
+  window.dispatchEvent(new CustomEvent('icp:motion-change', { detail: { reduced } }));
+}
+
+export function initAccessibilityControls(): void {
+  const html = document.documentElement;
   const contrastBtn = document.querySelector<HTMLButtonElement>('[data-contrast-toggle]');
 
-  // Restore saved motion preference or default to system preference
+  // While the first-visit mode gate is pending, force animations OFF for epilepsy safety
+  const hasChosenMode = Boolean(localStorage.getItem(MODE_CHOICE_STORAGE_KEY));
   const savedMotion = localStorage.getItem(MOTION_STORAGE_KEY);
   const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initialReduced = savedMotion ? savedMotion === 'reduced' : systemReduced;
 
-  const applyMotionState = (reduced: boolean) => {
-    html.dataset.motion = reduced ? 'reduced' : 'full';
-    if (motionBtn) {
-      motionBtn.setAttribute('aria-pressed', String(reduced));
-      motionBtn.title = reduced
-        ? 'Animationen wieder aktivieren'
-        : 'Animationen pausieren (Barrierefreiheit)';
-    }
-    if (motionLabel) {
-      motionLabel.textContent = reduced ? 'Motion: Aus' : 'Motion: An';
-    }
-    if (motionIcon) {
-      motionIcon.classList.toggle('text-icp-lime', !reduced);
-      motionIcon.classList.toggle('text-ink-muted', reduced);
-    }
-    window.dispatchEvent(new CustomEvent('icp:motion-change', { detail: { reduced } }));
-  };
+  const initialReduced = !hasChosenMode
+    ? true
+    : savedMotion
+      ? savedMotion === 'reduced'
+      : systemReduced;
 
-  applyMotionState(initialReduced);
-
-  motionBtn?.addEventListener('click', () => {
-    const nextReduced = !isReducedMotion();
-    localStorage.setItem(MOTION_STORAGE_KEY, nextReduced ? 'reduced' : 'full');
-    applyMotionState(nextReduced);
-  });
+  updateMotionUI(initialReduced);
+  window.dispatchEvent(new CustomEvent('icp:motion-change', { detail: { reduced: initialReduced } }));
 
   // Restore & wire High-Contrast toggle
   const savedContrast = localStorage.getItem(CONTRAST_STORAGE_KEY);

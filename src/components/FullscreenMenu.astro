@@ -155,20 +155,37 @@ const accentDot: Record<string, string> = {
           </div>
 
           <!-- Accessibility Quick Controls inside Drawer -->
-          <div class="icp-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p class="font-display font-semibold text-sm text-white">Barrierefreiheit-Ansicht</p>
-              <p class="text-xs text-ink-muted">Kontrastmodus für maximale Lesbarkeit</p>
+          <div class="icp-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-display font-semibold text-sm text-white">Barrierefreiheit-Ansicht</p>
+                <p class="text-xs text-ink-muted">Kontrastmodus für maximale Lesbarkeit</p>
+              </div>
+              <button
+                id="icp-contrast-toggle"
+                type="button"
+                class="px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/8 hover:bg-white/16 border border-white/20 text-white transition-colors cursor-pointer"
+                aria-pressed="false"
+                data-contrast-toggle
+              >
+                Kontrast: Normal
+              </button>
             </div>
-            <button
-              id="icp-contrast-toggle"
-              type="button"
-              class="px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/8 hover:bg-white/16 border border-white/20 text-white transition-colors cursor-pointer"
-              aria-pressed="false"
-              data-contrast-toggle
-            >
-              Kontrast: Normal
-            </button>
+
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-display font-semibold text-sm text-white">Bewegungsmodus</p>
+                <p class="text-xs text-ink-muted">Epilepsie &amp; Barrierefrei / AuDHS KICKER 3000</p>
+              </div>
+              <button
+                id="icp-reopen-mode-gate"
+                type="button"
+                class="px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/8 hover:bg-white/16 border border-white/20 text-icp-amber-glow transition-colors cursor-pointer"
+                data-reopen-mode-gate
+              >
+                Modus wählen
+              </button>
+            </div>
           </div>
         </aside>
       </div>

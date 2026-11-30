@@ -49,16 +49,32 @@ export function initPageAnimations(): void {
 
   // 3. Above-the-fold Hero kinetic entrance
   const heroItems = document.querySelectorAll<HTMLElement>('[data-hero-reveal]');
-  if (heroItems.length > 0 && !reduced) {
-    gsap.from(heroItems, {
-      opacity: 0,
-      y: 26,
-      duration: 0.85,
-      stagger: 0.09,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
+  const runHeroEntrance = () => {
+    if (heroItems.length === 0 || isReducedMotion()) return;
+    gsap.fromTo(
+      heroItems,
+      { opacity: 0, y: 26 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      }
+    );
+  };
+
+  if (!reduced) {
+    runHeroEntrance();
   }
+
+  window.addEventListener('icp:gate-dismissed', (e: Event) => {
+    const detail = (e as CustomEvent<{ reduced?: boolean }>).detail;
+    if (!detail?.reduced) {
+      runHeroEntrance();
+    }
+  });
 
   // 4. Desktop nav links crisp reveal
   const navLinks = document.querySelectorAll<HTMLElement>('[data-gsap-nav] a');
