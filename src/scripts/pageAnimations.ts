@@ -13,7 +13,7 @@ export function initPageAnimations(): void {
 
   // 1. Playful staggered glow-wave on the 3 ICP logo bars on hover
   document.querySelectorAll<HTMLElement>('[data-icp-logo]').forEach((logo) => {
-    const bars = logo.querySelectorAll<SVGPathElement>('[data-logo-bar]');
+    const bars = logo.querySelectorAll<SVGElement>('[data-logo-bar]');
     if (bars.length === 0) return;
 
     logo.addEventListener('mouseenter', () => {
