@@ -20,9 +20,7 @@ function updateMotionUI(reduced: boolean): void {
 
   if (motionBtn) {
     motionBtn.setAttribute('aria-pressed', String(reduced));
-    motionBtn.title = reduced
-      ? 'Animationen wieder aktivieren (AuDHS KICKER 3000)'
-      : 'Animationen pausieren (Epilepsie & Barrierefrei Modus)';
+    motionBtn.title = 'Ansichtsmodus wählen (Epilepsie & Barrierefrei / AuDHS KICKER 3000)';
   }
   if (motionLabel) {
     motionLabel.textContent = reduced ? 'Motion: Aus' : 'Motion: An';
@@ -43,7 +41,6 @@ export function setMotionPreference(reduced: boolean, persist = true): void {
 
 export function initAccessibilityControls(): void {
   const html = document.documentElement;
-  const motionBtn = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
   const contrastBtn = document.querySelector<HTMLButtonElement>('[data-contrast-toggle]');
 
   // While the first-visit mode gate is pending, force animations OFF for epilepsy safety
@@ -59,15 +56,6 @@ export function initAccessibilityControls(): void {
 
   updateMotionUI(initialReduced);
   window.dispatchEvent(new CustomEvent('icp:motion-change', { detail: { reduced: initialReduced } }));
-
-  motionBtn?.addEventListener('click', () => {
-    const nextReduced = !isReducedMotion();
-    localStorage.setItem(
-      MODE_CHOICE_STORAGE_KEY,
-      nextReduced ? 'epilepsie-barrierefrei' : 'audhs-kicker-3000'
-    );
-    setMotionPreference(nextReduced, true);
-  });
 
   // Restore & wire High-Contrast toggle
   const savedContrast = localStorage.getItem(CONTRAST_STORAGE_KEY);

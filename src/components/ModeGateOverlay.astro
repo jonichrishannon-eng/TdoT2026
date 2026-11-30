@@ -59,7 +59,7 @@ import IcpLogo from './IcpLogo.astro';
       class="mt-10 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 text-left opacity-0"
       data-gate-ease
     >
-      <!-- Option 1: Epilepsie & Barrierefrei Modus (Animations OFF by default) -->
+      <!-- Option 1: Epilepsie & Barrierefrei Modus (Animations OFF by default + gentle Sakura petals) -->
       <button
         id="btn-mode-epilepsie"
         type="button"
@@ -71,7 +71,7 @@ import IcpLogo from './IcpLogo.astro';
             Ruhige Ansicht
           </span>
           <span
-            class="w-2 h-2 rounded-full bg-icp-sky/75"
+            class="w-2 h-2 rounded-full bg-[#f8bfd4]/85"
             aria-hidden="true"
           ></span>
         </span>
@@ -85,13 +85,13 @@ import IcpLogo from './IcpLogo.astro';
           Effekte – ruhig und klar lesbar.
         </span>
 
-        <span class="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.14em] uppercase text-ink-muted group-hover:text-icp-sky transition-colors">
+        <span class="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.14em] uppercase text-ink-muted group-hover:text-[#ffd7e6] transition-colors">
           <span>Animationen aus · Speichern</span>
           <span aria-hidden="true">→</span>
         </span>
       </button>
 
-      <!-- Option 2: AuDHS KICKER 3000 (Animations ON by default) -->
+      <!-- Option 2: AuDHS KICKER 3000 (Animations ON by default + Thunderbolt strike) -->
       <button
         id="btn-mode-kicker"
         type="button"
@@ -132,4 +132,89 @@ import IcpLogo from './IcpLogo.astro';
       Vor deiner Auswahl bleiben alle Hintergrund-Animationen sicher pausiert.
     </p>
   </div>
+</div>
+
+<!-- Transition FX Layer (sits above the overlay so Sakura petals & Thunderbolt animate smoothly through the transition) -->
+<div
+  id="icp-mode-fx-layer"
+  class="fixed inset-0 pointer-events-none z-[90] overflow-hidden"
+  aria-hidden="true"
+  data-mode-fx-layer
+>
+  <!-- Crisp Electric Thunderbolt SVG (triggered when selecting AuDHS KICKER 3000) -->
+  <svg
+    class="w-full h-full opacity-0"
+    viewBox="0 0 1000 700"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    data-thunderbolt-svg
+  >
+    <defs>
+      <filter id="thunder-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="700">
+        <feGaussianBlur stdDeviation="10" result="blur1" />
+        <feGaussianBlur stdDeviation="24" result="blur2" />
+        <feMerge>
+          <feMergeNode in="blur2" />
+          <feMergeNode in="blur1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Subtle electric shockwave ring at strike center -->
+    <circle
+      data-bolt-ring
+      cx="496"
+      cy="390"
+      r="24"
+      stroke="#fcb028"
+      stroke-width="3"
+      opacity="0"
+      filter="url(#thunder-glow)"
+    />
+
+    <!-- Outer electric amber-gold halo bolt -->
+    <path
+      data-bolt-main="glow"
+      d="M548 -10 L468 186 L542 198 L442 396 L526 408 L452 710"
+      stroke="#fcb028"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#thunder-glow)"
+    />
+
+    <!-- Secondary crimson-red electric branch (left fork) -->
+    <path
+      data-bolt-branch="left"
+      d="M468 186 L388 264 L416 286 L350 374"
+      stroke="#e62824"
+      stroke-width="5.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#thunder-glow)"
+    />
+
+    <!-- Secondary lime-green electric branch (right fork) -->
+    <path
+      data-bolt-branch="right"
+      d="M542 198 L618 278 L586 306 L654 398"
+      stroke="#84ba18"
+      stroke-width="5.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#thunder-glow)"
+    />
+
+    <!-- White-hot inner lightning core -->
+    <path
+      data-bolt-main="core"
+      d="M548 -10 L468 186 L542 198 L442 396 L526 408 L452 710"
+      stroke="#fffbeb"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
 </div>
