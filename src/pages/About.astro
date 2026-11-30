@@ -1,16 +1,22 @@
+---
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+---
+
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} />
+		<link rel="icon" href={`${basePath}favicon.ico`} />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Über unsere Stiftung</title>
 	</head>
 	<body>
 		<nav data-gsap-nav>
-			<a href="/">Home</a>
-			<a href="/about/">About</a>
+			<a href={basePath}>Home</a>
+			<a href={`${basePath}about/`}>About</a>
 		</nav>
 		<main>
 			<h1 data-gsap-title>Über unsere Stiftung</h1>
