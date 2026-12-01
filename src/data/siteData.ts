@@ -252,9 +252,9 @@ export const ICP_TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'Ich bin sehr glücklich, dass ich so leben kann, wie ich es mir immer gewünscht habe – in meiner vertrauten Umgebung und völlig selbstbestimmt.',
-    author: 'Thomas Pollauf',
-    role: 'Bewohner im MFZ Giesing',
+      ' Wir Menschen sind wie Puzzle Teile. Zusammen können wir eine vollständige und erfüllende Lebenswelt schaffen. Durch meine Behinderung achte ich sehr auf die Details.Die Stiftung ICP München ist genau der Ort, an dem Menschen mit Behinderung (Egal ob psychologisch, neurologisch oder Physisch etc.) selbstbestimmt leben, lernen und arbeiten können – und das größbild der Gemeinschaft zum ersten mal sehen.',
+    author: 'Jonathan Hannon',
+    role: 'Bewohner im MFZ Giesing, Auszubildender im BBW (Fach IT) & Webdesigner von dieser Website.',
     accent: 'red',
   },
   {
