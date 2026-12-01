@@ -252,7 +252,7 @@ export const ICP_TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      ' Wir Menschen sind wie Puzzle Teile. Zusammen können wir eine vollständige und erfüllende Lebenswelt schaffen. Durch meine Behinderung achte ich sehr auf die Details.Die Stiftung ICP München ist genau der Ort, an dem Menschen mit Behinderung (Egal ob psychologisch, neurologisch oder Physisch etc.) selbstbestimmt leben, lernen und arbeiten können – und das größbild der Gemeinschaft zum ersten mal sehen.',
+      ' Wir Menschen sind wie Puzzle Teile. Zusammen können wir eine vollständige und erfüllende Lebenswelt schaffen. Durch meine Behinderungen achte ich sehr auf die Details. Die Stiftung ICP München ist genau der Ort, an dem Menschen mit Behinderung (Egal ob psychologisch, neurologisch oder Physisch etc.) selbstbestimmt leben, lernen und arbeiten können – und das größbild der Gemeinschaft erstellen können.',
     author: 'Jonathan Hannon',
     role: 'Bewohner im MFZ Giesing, Auszubildender im BBW (Fach IT) & Webdesigner von dieser Website.',
     accent: 'red',
