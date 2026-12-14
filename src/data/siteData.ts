@@ -276,16 +276,16 @@ export const CONTACT_INFO = {
   website: 'https://www.icpmuenchen.de/',
   recruiting: [
     {
-      name: 'Michael Schmid',
+      name: 'Michael Müller',
       role: 'Recruiting',
       phone: '+49 89 71007-69420',
-      email: 'michael.schmid@icp.de',
+      email: 'michael.mueller@icp.de',
     },
     {
-      name: 'Sophia Müller',
+      name: 'Sophia Winter',
       role: 'Recruiting & Öffentlichkeitsarbeit',
       phone: '+49 89 71007-42069',
-      email: 'sophia.mueller@icp.de',
+      email: 'sophia.winter@icp.de',
     },
   ],
 };
