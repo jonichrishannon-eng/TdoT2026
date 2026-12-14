@@ -246,8 +246,8 @@ export const ICP_TESTIMONIALS: Testimonial[] = [
   {
     quote:
       'Die individuellen Bedürfnisse und Wünsche der Kinder stehen bei uns an oberster Stelle – getragen von hoher Fachkompetenz, Vertrauen und echter Empathie.',
-    author: 'Ann-Kathrin Wanner',
-    role: 'Heilpädagogische Tagesstätte · Stiftung ICP München',
+    author: 'Anon',
+    role: 'anonymes Mitglied des Therapeut:innen-Teams · Stiftung ICP München',
     accent: 'amber',
   },
   {
@@ -260,8 +260,8 @@ export const ICP_TESTIMONIALS: Testimonial[] = [
   {
     quote:
       'Therapie soll Spaß machen! Wir gehen auf die Wünsche unserer Patientinnen und Patienten ein und bringen Abwechslung und Freude in jede Einheit.',
-    author: 'Magdalena Schlauch',
-    role: 'Leitung Therapiepraxis · MFZ Giesing',
+    author: 'Anon',
+    role: 'anonymes Mitglied des Therapeut:innen-Teams · Stiftung ICP München',
     accent: 'lime',
   },
 ];
